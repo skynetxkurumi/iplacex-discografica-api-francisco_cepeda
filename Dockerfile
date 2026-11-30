@@ -5,7 +5,7 @@ COPY . .
 RUN gradle bootJar --no-daemon
 
 # 2 ejecutar el .jar con OpenJDK
-FROM openjdk:21-slim
+FROM eclipse-temurin:21-jre
 WORKDIR /app
 COPY --from=build /app/build/libs/discografia-1.jar app.jar
 EXPOSE 8080
